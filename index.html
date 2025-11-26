@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <title>Gitaarles bij Es | Leuke lessen voor elk niveau</title>
+    <meta
+      name="description"
+      content="Leuke gitaarlessen van Esther voor elk niveau"
+    />
+    <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="/img/Guitar-icon_30329.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      /* ====== GLOBALE STIJLEN ====== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Basistekst en lettertype voor hele pagina */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      /* ====== HEADER EN NAVIGATIE ====== */
+      /* Vaste header met bruine gradiënt */
+      header {
+        background: linear-gradient(135deg, #8b7355 0%, #6b5344 100%);
+        color: white;
+        padding: 20px 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Navigatiebalk layout */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Logo styling */
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      /* Navigatiemenu */
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      /* Navigatielinks */
+      nav a {
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+      }
+
+      /* Hover effect op links */
+      nav a:hover {
+        opacity: 0.8;
+      }
+
+      /* ====== HERO SECTION ====== */
+      /* Grote welkomstbanner met bruine tonen */
+      .hero {
+        /* background-image: url("/img/pexels-pixabay-164936.jpg"); */
+        /* color: white; */
+        padding: 200px 20px 100px;
+        text-align: center;
+        margin-top: 60px;
+      }
+
+      /* Hero titel */
+      .hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+      }
+
+      /* Hero beschrijving */
+      .hero p {
+        font-size: 20px;
+        margin-bottom: 30px;
+        opacity: 0.95;
+      }
+
+      /* ====== BUTTONS ====== */
+      /* Primaire button styling */
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background: #c9714a;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: background 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      /* Hover effect op primaire button */
+      .btn:hover {
+        background: #b85d38;
+      }
+
+      /* Secundaire button (licht/crème kleur) */
+      .btn-secondary {
+        background: #f5e6d3;
+        color: #8b7355;
+        margin-left: 10px;
+      }
+
+      /* Hover effect op secundaire button */
+      .btn-secondary:hover {
+        background: #e8d4bc;
+      }
+
+      /* ====== SECTIES ====== */
+      /* Algemeen sectionstijlen */
+      section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 80px 20px;
+      }
+
+      /* Titels voor secties */
+      .section-title {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 50px;
+        color: #333;
+      }
+
+      /* ====== LESSENPAKKETTEN GRID ====== */
+      /* Grid layout voor leskaarten */
+      .lessons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      /* Styling voor leskaarten */
+      .lesson-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        padding: 30px;
+        text-align: center;
+      }
+
+      /* Hover effect op leskaarten */
+      .lesson-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Emoji icoon voor lessen */
+      .lesson-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+
+      /* Titel van leskaart */
+      .lesson-card h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        color: #8b7355;
+      }
+
+      /* Beschrijving op leskaart */
+      .lesson-card p {
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      /* Prijs styling */
+      .price {
+        font-size: 24px;
+        font-weight: bold;
+        color: #c9714a;
+        margin-bottom: 15px;
+      }
+
+      /* ====== OVER MIJ SECTIE ====== */
+      /* Achtergrond voor about sectie */
+      .about {
+        background: #f9f9f9;
+      }
+
+      /* Grid layout voor about content */
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      /* About titel */
+      .about-text h2 {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      /* About paragrafen */
+      .about-text p {
+        margin-bottom: 15px;
+        color: #666;
+      }
+
+      /* ====== FEATURES GRID ====== */
+      /* Grid voor features/voordelen */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      /* Feature kaartjes */
+      .feature {
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Feature icoon */
+      .feature-icon {
+        font-size: 36px;
+        margin-bottom: 10px;
+      }
+
+      /* ====== CONTACT SECTIE ====== */
+      /* Achtergrond voor contact */
+      .contact-section {
+        background: #f9f9f9;
+      }
+
+      /* Contact formulier container */
+      .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Formulier groepen */
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      /* Formulier labels */
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      /* Input en textarea velden */
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 16px;
+      }
+
+      /* Textarea specifieke stijlen */
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      /* ====== FOOTER ====== */
+      /* Voettekst styling */
+      footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      /* ====== RESPONSIVE DESIGN (Mobile) ====== */
+      @media (max-width: 768px) {
+        /* Kleinere hero titel op mobiel */
+        .hero h1 {
+          font-size: 32px;
+        }
+
+        /* Kleinere gap in navigatiemenu */
+        nav ul {
+          gap: 15px;
+        }
+
+        /* Single column layout voor about */
+        .about-content {
+          grid-template-columns: 1fr;
+        }
+
+        /* Secundaire button onder primaire op mobiel */
+        .btn-secondary {
+          display: block;
+          margin-left: 0;
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <header>
+      <nav>
+        <div class="logo">🎸 Gitaarles bij Es</div>
+        <ul>
+          <li><a href="#lessons">Lessen</a></li>
+          <li><a href="#about">Over mij</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="img/pexels-naeco-625788.jpg" />
+      <h1>Leer Gitaar Spelen</h1>
+      <p>
+        Professionele gitaarlessen voor elk niveau, van beginner tot gevorderd
+      </p>
+      <button class="btn">Boek een les</button>
+      <button class="btn btn-secondary">Meer info</button>
+    </section>
+
+    <!-- Lessons Section -->
+    <section id="lessons">
+      <h2 class="section-title">Onze Lespakketten</h2>
+      <div class="lessons-grid">
+        <div class="lesson-card">
+          <div class="lesson-icon">⭐</div>
+          <h3>Beginner</h3>
+          <p>
+            Perfect voor wie net begint. We leren de basis van akkoorden en
+            eenvoudige melodieën.
+          </p>
+          <div class="price">€25 per les</div>
+          <button class="btn">Kies deze les</button>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lesson-icon">⭐⭐</div>
+          <h3>Intermediate</h3>
+          <p>
+            Voor gitaristen met wat ervaring. Leer geavanceerde technieken en
+            solo's.
+          </p>
+          <div class="price">€35 per les</div>
+          <button class="btn">Kies deze les</button>
+        </div>
+
+        <div class="lesson-card">
+          <div class="lesson-icon">⭐⭐⭐</div>
+          <h3>Gevorderd</h3>
+          <p>
+            Voor ervaren spelers. Focus op fingerstyle, jazz en improvisatie.
+          </p>
+          <div class="price">€45 per les</div>
+          <button class="btn">Kies deze les</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>Over Esther</h2>
+          <p>
+            Ik ben Esther, een gepassioneerde gitaarinstructrice met meer dan 10
+            jaar ervaring in het onderwijzen van muziek.
+          </p>
+          <p>
+            Ik geloof dat iedereen gitaar kan leren spelen. Mijn les aanpak is
+            persoonlijk, geduldig en op maat gemaakt voor elke student.
+          </p>
+
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">✓</div>
+              <h4>Persoonlijk</h4>
+              <p>Lessen op jouw niveau</p>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">✓</div>
+              <h4>Flexibel</h4>
+              <p>Plannen die passen</p>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">✓</div>
+              <h4>Ervaren</h4>
+              <p>10+ jaar ervaring</p>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">✓</div>
+              <h4>Deskundig</h4>
+              <p>Gecertificeerd docent</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <h2 class="section-title">Neem Contact Op</h2>
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Voornaam</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Bericht</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn">Verstuur bericht</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Gitaarles bij Es. Alle rechten voorbehouden.</p>
+    </footer>
+  </body>
+</html>
